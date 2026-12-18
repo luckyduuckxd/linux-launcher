@@ -378,7 +378,8 @@ fun LinuxLauncherApp() {
                 onWallpaper = { scope.launch { store.setWallpaper(it) } }, onAccent = { scope.launch { store.setAccent(it) } },
                 onPanelPos = { scope.launch { store.setPanelPosition(it) } }, onPanelSize = { scope.launch { store.setPanelSize(it) } },
                 onClock = { scope.launch { store.setShowClock(it) } }, onBattery = { scope.launch { store.setShowBattery(it) } },
-                onWorkspaceCount = { scope.launch { store.setWorkspaceCount(it) } })
+                onWorkspaceCount = { scope.launch { store.setWorkspaceCount(it) } },
+                onOpenLinuxEnv = { overlay = Overlay.LINUX_ENV })
         }
 
         if (overlay == Overlay.APP_INFO && selectedApp != null) {
@@ -759,6 +760,7 @@ private fun SettingsOverlay(
     onClock: (Boolean) -> Unit,
     onBattery: (Boolean) -> Unit,
     onWorkspaceCount: (Int) -> Unit,
+    onOpenLinuxEnv: () -> Unit,
 ) {
     val wallpapers = listOf(0xFF1B2A22, 0xFF101820, 0xFF1E1E2E, 0xFF1A2230, 0xFF2A1F1F, 0xFF202820)
     val accents = listOf(0xFF7CDA8A, 0xFF7DD3FC, 0xFFF6C177, 0xFFE0A3FF, 0xFFFF8A80)
@@ -796,17 +798,19 @@ private fun SettingsOverlay(
                 item {
                     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Color(0xFF101713)).border(1.dp, Color(0xFF2D4036), RoundedCornerShape(8.dp)).padding(14.dp)) {
                         Column {
-                            Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Default.Terminal, contentDescription = null, tint = accent); Spacer(Modifier.width(8.dp)); Text("Gentoo Linux (PRoot) — managed via Termux", color = Color(0xFFE8F3EA), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold) }
+                            Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Default.Terminal, contentDescription = null, tint = accent); Spacer(Modifier.width(8.dp)); Text("Gentoo Linux (PRoot) — optional", color = Color(0xFFE8F3EA), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold) }
                             Spacer(Modifier.height(8.dp))
-                            Text("Phase 5/6 integration: open Linux Environment manager for Termux checks, PRoot/Gentoo bootstrap command, start shell, logs, backup/restore commands, and Termux:X11 GUI notes. Rootless; no bootloader unlock; no kernel/VM.", color = Color(0xFF9AB7A3), fontSize = 12.sp, lineHeight = 17.sp)
+                            Text("Open the Linux Environment manager to install/manage Gentoo (rootless PRoot via Termux): bootstrap deps, install Gentoo, start/stop shell, status, backup/restore, Portage sync, and Termux:X11 GUI. No root, no bootloader unlock, no VM/kernel.", color = Color(0xFF9AB7A3), fontSize = 12.sp, lineHeight = 17.sp)
                             Spacer(Modifier.height(10.dp))
-                            Text("Shortcut: Super/Alt/Ctrl + L opens Linux Environment manager.", color = Color(0xFFB9CCBF), fontFamily = FontFamily.Monospace, fontSize = 11.sp)
+                            SmallAction("Open Linux Environment / Install Gentoo", accent) { onOpenLinuxEnv() }
+                            Spacer(Modifier.height(8.dp))
+                            Text("Shortcut: Super/Alt/Ctrl + L", color = Color(0xFFB9CCBF), fontFamily = FontFamily.Monospace, fontSize = 11.sp)
                         }
                     }
                 }
 
-                item { SettingHeader("About / Phase status", accent) }
-                item { Text("Phase 2 implemented: category-filtered app launcher, favorites/recents, panel pinning, quick-launch pinned apps, improved panel indicators, network/notification shortcuts, settings refinements.\n\nStill real Android app launching (no fake windows). Next: Phase 3 window management/freeform multitasking (supported Android APIs) with fallback.", color = Color(0xFF9AB7A3), fontSize = 12.sp, lineHeight = 17.sp, fontFamily = FontFamily.Monospace) }
+                item { SettingHeader("About", accent) }
+                item { Text("Linux Launcher v1.0. Desktop-environment style Android launcher. Real Android app launches, optional windowed/freeform modes with fallback, workspaces/shortcuts, and optional rootless Termux/PRoot Gentoo environment (no root/bootloader unlock/VM).", color = Color(0xFF9AB7A3), fontSize = 12.sp, lineHeight = 17.sp, fontFamily = FontFamily.Monospace) }
                 item { Spacer(Modifier.height(24.dp)) }
             }
         }
